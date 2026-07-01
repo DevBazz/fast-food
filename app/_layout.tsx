@@ -2,6 +2,8 @@ import '../global.css'
 import { SplashScreen, Stack } from "expo-router";
 import { useFonts } from 'expo-font';
 import { useEffect} from "react";
+import { Platform } from 'react-native';
+import * as NavigationBar from 'expo-navigation-bar';
 
 export default function RootLayout() {
 
@@ -16,6 +18,10 @@ export default function RootLayout() {
    useEffect(() => {
     if(error) throw error;
     if(fontsLoaded) SplashScreen.hideAsync();
+
+    if (Platform.OS === 'android') {
+    NavigationBar.setVisibilityAsync('hidden');
+  }
   }, [fontsLoaded, error]);
 
   return <Stack screenOptions={{headerShown: false}}/>;

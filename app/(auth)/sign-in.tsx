@@ -3,18 +3,21 @@ import React, { useState } from "react";
 import CustomInput from "@/components/custom-input";
 import CustomButton from "@/components/custom-button";
 import { Link, router } from "expo-router";
+import { SignIn } from "@/utils/appwrite";
 
-const SignIn = () => {
+const SignInScreen = () => {
 
 const [isSubmitting, setIsSubmitting] = useState(false)
 const [formData, setFormData] = useState({email: "", password: ""})
 
 const onSubmit = async () => {
-  if(!formData.email || !formData.password) Alert.alert("Error", "Please enter valid email and password")
+  const { email, password } = formData
+  if(!email || !password) return Alert.alert("Error", "Please enter valid email and password")
 
     setIsSubmitting(true)
 
     try {
+      await SignIn({email, password})
       router.replace("/")
     } catch (error: any) {
       Alert.alert("Error", error.message)
@@ -42,6 +45,8 @@ const onSubmit = async () => {
       />
       <CustomButton 
        title="Sign In"
+       isLoading={isSubmitting}
+       onPress={onSubmit}
       />
 
       <View className="flex justify-center flex-row gap-2 -mt-2">
@@ -56,4 +61,4 @@ const onSubmit = async () => {
   );
 };
 
-export default SignIn;
+export default SignInScreen;
